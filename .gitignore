@@ -7,3 +7,6 @@ reports/
 .classpath
 .project
 .settings/
+
+# Login details
+.env

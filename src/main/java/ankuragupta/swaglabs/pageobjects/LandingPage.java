@@ -41,9 +41,9 @@ public class LandingPage extends AbstractComponent {
 		return errorMessage.getText();
 	}
 	
-	public void goTo()
+	public void goTo(String url)
 	{
-		driver.get("https://www.saucedemo.com/");
+		driver.get(url);
 	}
 
 }

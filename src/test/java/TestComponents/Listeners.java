@@ -11,13 +11,10 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
-import io.cucumber.testng.PickleWrapper;
-
 import ankuragupta.swaglabs.data.PurchaseOrder;
 import ankuragupta.swaglabs.resources.ExtentReporterNG;
 
 public class Listeners extends BaseTest implements ITestListener{
-	ExtentTest test;
 	ExtentReports extent = ExtentReporterNG.getReportObject();
 	ThreadLocal<ExtentTest> extentTest = new ThreadLocal<ExtentTest>();
 	AtomicInteger screenshotCount = new AtomicInteger();
@@ -28,8 +25,6 @@ public class Listeners extends BaseTest implements ITestListener{
 		for (Object parameter : result.getParameters()) {
 			if (parameter instanceof PurchaseOrder) {
 				name += " - " + String.join(", ", ((PurchaseOrder) parameter).getProductName());
-			} else if (parameter instanceof PickleWrapper) {
-				name = ((PickleWrapper) parameter).getPickle().getName();
 			}
 		}
 		return name;
@@ -38,8 +33,7 @@ public class Listeners extends BaseTest implements ITestListener{
 	@Override
 	public void onTestStart(ITestResult result) {
 		// TODO Auto-generated method stub
-		test = extent.createTest(getTestName(result));
-		extentTest.set(test);
+		extentTest.set(extent.createTest(getTestName(result)));
 	}
 
 	@Override

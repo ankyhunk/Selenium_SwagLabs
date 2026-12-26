@@ -29,7 +29,7 @@ public class SubmitOrderTest extends BaseTest{
 	private OrderPage placeOrder(PurchaseOrder order)
 	{
 		List<String> productNames = order.getProductName();
-		ProductCatalogue productCatalogue = landingPage.loginApplication(order.getEmail(), order.getPassword());
+		ProductCatalogue productCatalogue = landingPage.loginApplication(dotenv.get("SAUCE_USERNAME"), dotenv.get("SAUCE_PASSWORD"));
 		for (String product : productNames) {
 			productCatalogue.addProductToCart(productCatalogue.getProductList(), product);
 		}

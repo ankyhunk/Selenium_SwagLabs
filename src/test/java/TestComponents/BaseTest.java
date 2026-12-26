@@ -21,19 +21,25 @@ import org.testng.annotations.BeforeMethod;
 
 import ankuragupta.swaglabs.pageobjects.LandingPage;
 import io.github.bonigarcia.wdm.WebDriverManager;
+import io.github.cdimascio.dotenv.Dotenv;
 
 public class BaseTest {
 
 	public WebDriver driver;
 	public LandingPage landingPage;
+	// Sauce Demo login: from src/test/resources/.env, or from environment variables on GitHub
+	protected static final Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
+	private String url;
 
 	public WebDriver initializeDriver() throws IOException
 	{
 		Properties prop = new Properties();
+		String env=System.getProperty("env", "qa").toLowerCase();
 		try (FileInputStream fis = new FileInputStream(System.getProperty("user.dir")
-				+ "/src/main/java/ankuragupta/swaglabs/resources/GlobalData.properties")) {
+				+ "/src/test/resources/"+env+".properties")) {
 			prop.load(fis);
 		}
+		url = System.getProperty("url", prop.getProperty("url"));
 
 		String browserName = System.getProperty("browser")!=null ? System.getProperty("browser") :prop.getProperty("browser");
 		//prop.getProperty("browser");
@@ -45,9 +51,12 @@ public class BaseTest {
 			prefs.put("profile.password_manager_leak_detection", false);
 			options.setExperimentalOption("prefs", prefs);
 			WebDriverManager.chromedriver().setup();
-			if(browserName.contains("headless")){
-				options.addArguments("headless", "window-size=1440,900");
-			}		
+			if (browserName.contains("headless")) {
+				options.addArguments("--headless=new"); // Runs Chrome without a UI
+				options.addArguments("--no-sandbox"); // Bypasses OS security model (required in many containers)
+				options.addArguments("--disable-dev-shm-usage"); // Overcomes limited resource problems in Linux
+				options.addArguments("--window-size=1920,1080");
+			}
 			driver = new ChromeDriver(options);
 		} else if (browserName.equalsIgnoreCase("firefox")) {
 			WebDriverManager.firefoxdriver().setup();
@@ -82,7 +91,7 @@ public class BaseTest {
 	{
 		driver = initializeDriver();
 		landingPage = new LandingPage(driver);
-		landingPage.goTo();
+		landingPage.goTo(url);
 		return landingPage;
 	}
 

@@ -15,7 +15,6 @@ import ankuragupta.swaglabs.pageobjects.ProductCatalogue;
 
 @Listeners(TestComponents.Listeners.class)
 public class ErrorValidationsTest extends BaseTest{
-	
 	@Test(groups= {"ErrorHandling"},retryAnalyzer=Retry.class)
 	public void LoginErrorValidation() throws IOException, InterruptedException{
 		landingPage.loginApplication("locked_out_user", "secret_sauce");
@@ -24,7 +23,7 @@ public class ErrorValidationsTest extends BaseTest{
 	@Test(dataProvider="getData",dataProviderClass=SubmitOrderTest.class)
 	public void ProductErrorValidation(PurchaseOrder order) throws IOException, InterruptedException{
 		List<String> productNames = order.getProductName();
-		ProductCatalogue productCatalogue = landingPage.loginApplication(order.getEmail(), order.getPassword());
+		ProductCatalogue productCatalogue = landingPage.loginApplication(dotenv.get("SAUCE_USERNAME"), dotenv.get("SAUCE_PASSWORD"));
 		for (String product : productNames) {
 			productCatalogue.addProductToCart(productCatalogue.getProductList(), product);
 		}

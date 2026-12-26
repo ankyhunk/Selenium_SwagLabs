@@ -10,8 +10,7 @@ import org.openqa.selenium.support.PageFactory;
 import ankuragupta.swaglabs.AbstractComponents.AbstractComponent;
 
 public class ConfirmationPage extends AbstractComponent{
-	WebDriver driver;
-	
+		
 	@FindBy(id="finish")
 	WebElement finish;
 
@@ -20,8 +19,6 @@ public class ConfirmationPage extends AbstractComponent{
 
 	public ConfirmationPage(WebDriver driver) {
 		super(driver);
-		this.driver=driver;
-		PageFactory.initElements(driver, this);
 	}
 	
 	public Boolean verifyOrderDisplay(String product) {

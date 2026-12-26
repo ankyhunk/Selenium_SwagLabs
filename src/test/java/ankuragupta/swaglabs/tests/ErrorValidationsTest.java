@@ -9,7 +9,6 @@ import org.testng.annotations.Test;
 
 import TestComponents.BaseTest;
 import TestComponents.Retry;
-import ankuragupta.swaglabs.data.PurchaseOrder;
 import ankuragupta.swaglabs.pageobjects.CartPage;
 import ankuragupta.swaglabs.pageobjects.ProductCatalogue;
 
@@ -17,12 +16,11 @@ import ankuragupta.swaglabs.pageobjects.ProductCatalogue;
 public class ErrorValidationsTest extends BaseTest{
 	@Test(groups= {"ErrorHandling"},retryAnalyzer=Retry.class)
 	public void LoginErrorValidation() throws IOException, InterruptedException{
-		landingPage.loginApplication("locked_out_user", "secret_sauce");
+		landingPage.loginApplication("locked_out_user", dotenv.get("SAUCE_PASSWORD"));
 		Assert.assertEquals(landingPage.getErrorMessage(), "Epic sadface: Sorry, this user has been locked out.");
 	}
 	@Test(dataProvider="getData",dataProviderClass=SubmitOrderTest.class)
-	public void ProductErrorValidation(PurchaseOrder order) throws IOException, InterruptedException{
-		List<String> productNames = order.getProductName();
+	public void ProductErrorValidation(List<String> productNames) throws IOException, InterruptedException{
 		ProductCatalogue productCatalogue = landingPage.loginApplication(dotenv.get("SAUCE_USERNAME"), dotenv.get("SAUCE_PASSWORD"));
 		for (String product : productNames) {
 			productCatalogue.addProductToCart(productCatalogue.getProductList(), product);

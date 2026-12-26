@@ -10,7 +10,6 @@ import org.testng.annotations.Test;
 
 import TestComponents.BaseTest;
 import ankuragupta.swaglabs.data.DataReader;
-import ankuragupta.swaglabs.data.PurchaseOrder;
 import ankuragupta.swaglabs.pageobjects.CartPage;
 import ankuragupta.swaglabs.pageobjects.CheckoutPage;
 import ankuragupta.swaglabs.pageobjects.ConfirmationPage;
@@ -20,15 +19,14 @@ import ankuragupta.swaglabs.pageobjects.ProductCatalogue;
 @Listeners(TestComponents.Listeners.class)
 public class SubmitOrderTest extends BaseTest{
 	@Test(dataProvider="getData",groups= {"Purchase"})
-	public void submitOrder(PurchaseOrder order) throws IOException, InterruptedException
+	public void submitOrder(List<String> productNames) throws IOException, InterruptedException
 	{
-		OrderPage orderPage = placeOrder(order);
+		OrderPage orderPage = placeOrder(productNames);
 		String confirmMessage = orderPage.getConfirmationMessage();
-		Assert.assertTrue(confirmMessage.equalsIgnoreCase("Thank you for your order!"));
+		Assert.assertEquals(confirmMessage,"Thank you for your order!");
 	}
-	private OrderPage placeOrder(PurchaseOrder order)
+	private OrderPage placeOrder(List<String> productNames)
 	{
-		List<String> productNames = order.getProductName();
 		ProductCatalogue productCatalogue = landingPage.loginApplication(dotenv.get("SAUCE_USERNAME"), dotenv.get("SAUCE_PASSWORD"));
 		for (String product : productNames) {
 			productCatalogue.addProductToCart(productCatalogue.getProductList(), product);
@@ -48,16 +46,16 @@ public class SubmitOrderTest extends BaseTest{
 		return confirmationPage.submitOrder();
 	}
 	@Test(dataProvider="getData",dependsOnMethods= {"submitOrder"},groups= {"Purchase"})
-	public void OrderHistoryTest(PurchaseOrder order) {
-		placeOrder(order).getConfirmationMessage();
+	public void cartIsEmptyAfterOrder(List<String> productNames) {
+		placeOrder(productNames).getConfirmationMessage();
 		CartPage cartPage = new ProductCatalogue(driver).goToCart();
 		Assert.assertTrue(cartPage.isEmpty(),"Cart is not empty after order");
 	}
 	@DataProvider
 	public Object[][] getData() throws IOException
 	{
-		return DataReader.getPurchaseOrders().stream()
-				.map(order -> new Object[] { order })
+		return DataReader.getProducts().stream()
+				.map(products -> new Object[] { List.of(products.split(",")) })
 				.toArray(Object[][]::new);
 	}
 }

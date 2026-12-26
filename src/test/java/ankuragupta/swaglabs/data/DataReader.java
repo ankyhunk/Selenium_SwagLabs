@@ -9,9 +9,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class DataReader {
 
-	public static List<PurchaseOrder> getPurchaseOrders() throws IOException {
+	public static List<String> getProducts() throws IOException {
 		File file = new File(System.getProperty("user.dir")
-				+ "/src/test/java/ankuragupta/swaglabs/data/PurchaseOrder.json");
-		return new ObjectMapper().readValue(file, new TypeReference<List<PurchaseOrder>>() {});
+				+ "/src/test/resources/PurchaseOrder.json");
+		return new ObjectMapper().readValue(file, new TypeReference<List<String>>() {});
 	}
 }

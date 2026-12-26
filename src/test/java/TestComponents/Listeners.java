@@ -1,5 +1,6 @@
 package TestComponents;
 
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.openqa.selenium.WebDriver;
@@ -11,7 +12,6 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
-import ankuragupta.swaglabs.data.PurchaseOrder;
 import ankuragupta.swaglabs.resources.ExtentReporterNG;
 
 public class Listeners extends BaseTest implements ITestListener{
@@ -20,11 +20,12 @@ public class Listeners extends BaseTest implements ITestListener{
 	AtomicInteger screenshotCount = new AtomicInteger();
 
 	// e.g. "submitOrder - Sauce Labs Backpack"
+	@SuppressWarnings("unchecked")
 	private String getTestName(ITestResult result) {
 		String name = result.getMethod().getMethodName();
 		for (Object parameter : result.getParameters()) {
-			if (parameter instanceof PurchaseOrder) {
-				name += " - " + String.join(", ", ((PurchaseOrder) parameter).getProductName());
+			if (parameter instanceof List) {
+				name += " - " + String.join(", ", (List<String>) parameter);
 			}
 		}
 		return name;

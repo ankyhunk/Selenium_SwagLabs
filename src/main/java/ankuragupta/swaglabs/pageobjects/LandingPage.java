@@ -8,8 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 import ankuragupta.swaglabs.AbstractComponents.AbstractComponent;
 
 public class LandingPage extends AbstractComponent {
-	WebDriver driver;
-	
+		
 	@FindBy(id="user-name")
 	WebElement userName;
 	
@@ -24,8 +23,6 @@ public class LandingPage extends AbstractComponent {
 	
 	public LandingPage(WebDriver driver) {
 		super(driver);
-		this.driver=driver;
-		PageFactory.initElements(driver, this);
 	}
 	
 	public ProductCatalogue loginApplication(String email,String password)

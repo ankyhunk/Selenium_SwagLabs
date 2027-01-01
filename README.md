@@ -8,10 +8,8 @@ A Java test automation framework for the Swag Labs shop, built with **Selenium W
 |---|---|
 | `submitOrder` | Logs in, adds products, checks the cart and the order overview, then places the order |
 | `cartIsEmptyAfterOrder` | The cart is empty after an order is placed |
-| `LoginErrorValidation` | A locked-out user gets the right error message |
-| `ProductErrorValidation` | The cart shows the products that were added, and not one that wasn't |
-
-All of them except `LoginErrorValidation` run once for each entry in `PurchaseOrder.json`, so a full run has 7 tests.
+| `LoginErrorValidation` | Invalid Login gives an error message |
+| `ProductErrorValidation` | Invalid Product in the cart with error message  |
 
 ## Tech stack
 

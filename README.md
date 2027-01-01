@@ -17,7 +17,7 @@ All of them except `LoginErrorValidation` run once for each entry in `PurchaseOr
 
 | Tool | Version | Used for |
 |---|---|---|
-| Java | 23+ | Language |
+| Java | 17+ | Language |
 | Maven | 3.9+ | Build and dependencies |
 | Selenium WebDriver | 4.27.0 | Browser automation |
 | WebDriverManager | 5.9.2 | Downloads the matching browser driver |
@@ -67,7 +67,7 @@ Selenium_SwagLabs/
 
 ## Prerequisites
 
-- JDK 23 or newer
+- JDK 17 or newer
 - Maven 3.9 or newer
 - Google Chrome
 

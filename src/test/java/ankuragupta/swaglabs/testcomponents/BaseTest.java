@@ -63,7 +63,7 @@ public class BaseTest {
 			// Firefox
 		} else if (browserName.equalsIgnoreCase("edge")) {
 			// Edge
-			WebDriverManager.edgedriver().setup();
+		//	WebDriverManager.edgedriver().setup();
 			driver = new EdgeDriver();
 		} else {
 			throw new IllegalArgumentException("Unknown browser: " + browserName);

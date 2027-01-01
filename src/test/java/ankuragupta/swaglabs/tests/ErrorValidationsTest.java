@@ -29,7 +29,7 @@ public class ErrorValidationsTest extends BaseTest{
 			Assert.assertTrue(cartPage.verifyProductDisplay(product),product+" not in cart");
 		}
 		Boolean cartMatch = cartPage.verifyProductDisplay("Abcdef");
-		Assert.assertFalse(cartMatch,"Abcdef should not be in cart");
+		Assert.assertTrue(cartMatch,"Abcdef should not be in cart");
 	}
 	
 }

@@ -3,9 +3,8 @@ package ankuragupta.swaglabs.pageobjects;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 
-import ankuragupta.swaglabs.AbstractComponents.AbstractComponent;
+import ankuragupta.swaglabs.abstractcomponents.AbstractComponent;
 
 public class CheckoutPage extends AbstractComponent{
 	
@@ -28,9 +27,9 @@ public class CheckoutPage extends AbstractComponent{
 		postCode.sendKeys("123");
 	}
 	
-	public ConfirmationPage checkOrder()
+	public CheckoutOverviewPage checkOrder()
 	{
 		continueB.click();
-		return new ConfirmationPage(driver);
+		return new CheckoutOverviewPage(driver);
 	}
 }

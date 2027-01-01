@@ -3,9 +3,8 @@ package ankuragupta.swaglabs.pageobjects;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 
-import ankuragupta.swaglabs.AbstractComponents.AbstractComponent;
+import ankuragupta.swaglabs.abstractcomponents.AbstractComponent;
 
 public class LandingPage extends AbstractComponent {
 		

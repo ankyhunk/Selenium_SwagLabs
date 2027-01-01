@@ -25,7 +25,7 @@ jobs:
 
       # 3. Install Google Chrome on the Linux runner
       - name: Install Chrome
-        uses: browser-actions/setup-chrome@latest
+        uses: browser-actions/setup-chrome@v2
 
       # 4. Run your TestNG / JUnit suite via Maven
       - name: Run Selenium Tests

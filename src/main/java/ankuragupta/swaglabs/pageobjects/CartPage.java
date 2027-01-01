@@ -1,14 +1,12 @@
 package ankuragupta.swaglabs.pageobjects;
 
-import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 
-import ankuragupta.swaglabs.AbstractComponents.AbstractComponent;
+import ankuragupta.swaglabs.abstractcomponents.AbstractComponent;
 
 public class CartPage extends AbstractComponent{
 	@FindBy(css=".cart_item .inventory_item_name")
@@ -29,13 +27,7 @@ public class CartPage extends AbstractComponent{
 	public boolean isEmpty() {
 		// the Checkout button shows the cart page has loaded, so there is no need to wait for items
 		checkOut.isDisplayed();
-		Duration implicitWait = driver.manage().timeouts().getImplicitWaitTimeout();
-		driver.manage().timeouts().implicitlyWait(Duration.ZERO);
-		try {
-			return cartProd.isEmpty();
-		} finally {
-			driver.manage().timeouts().implicitlyWait(implicitWait);
-		}
+		return cartProd.isEmpty();
 	}
 
 	public CheckoutPage goToCheckout() {

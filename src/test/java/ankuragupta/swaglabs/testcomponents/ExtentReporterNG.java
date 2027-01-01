@@ -1,4 +1,4 @@
-package ankuragupta.swaglabs.resources;
+package ankuragupta.swaglabs.testcomponents;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;

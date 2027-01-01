@@ -1,4 +1,4 @@
-package TestComponents;
+package ankuragupta.swaglabs.testcomponents;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -27,7 +27,7 @@ public class BaseTest {
 
 	public WebDriver driver;
 	public LandingPage landingPage;
-	// Sauce Demo login: from src/test/resources/.env, or from environment variables on GitHub
+	
 	protected static final Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
 	private String url;
 
@@ -36,17 +36,16 @@ public class BaseTest {
 		Properties prop = new Properties();
 		String env=System.getProperty("env", "qa").toLowerCase();
 		try (FileInputStream fis = new FileInputStream(System.getProperty("user.dir")
-				+ "/src/test/resources/"+env+".properties")) {
+				+ "/src/test/resources/config."+env+".properties")) {
 			prop.load(fis);
 		}
 		url = System.getProperty("url", prop.getProperty("url"));
 
 		String browserName = System.getProperty("browser")!=null ? System.getProperty("browser") :prop.getProperty("browser");
-		//prop.getProperty("browser");
-
+	
 		if (browserName.contains("chrome")) {
 			ChromeOptions options = new ChromeOptions();
-			// Chrome's "Change your password" breach warning (secret_sauce is a known leaked password) blocks clicks
+			
 			Map<String, Object> prefs = new HashMap<String, Object>();
 			prefs.put("profile.password_manager_leak_detection", false);
 			options.setExperimentalOption("prefs", prefs);
@@ -72,9 +71,7 @@ public class BaseTest {
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		// maximizing headless Chrome shrinks the window
-		if (!browserName.contains("headless")) {
-			driver.manage().window().maximize();
-		}
+		driver.manage().window().maximize();
 		return driver;
 	}
 
@@ -98,9 +95,7 @@ public class BaseTest {
 	@AfterMethod(alwaysRun=true)
 	public void tearDown()
 	{
-		if (driver != null) {
-			driver.quit();
-		}
+		driver.quit();
 	}
 }
 

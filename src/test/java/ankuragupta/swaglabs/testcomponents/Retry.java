@@ -1,4 +1,4 @@
-package TestComponents;
+package ankuragupta.swaglabs.testcomponents;
 
 import org.testng.IRetryAnalyzer;
 import org.testng.ITestResult;

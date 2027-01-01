@@ -1,4 +1,4 @@
-package ankuragupta.swaglabs.AbstractComponents;
+package ankuragupta.swaglabs.abstractcomponents;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;

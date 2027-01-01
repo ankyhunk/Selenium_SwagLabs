@@ -1,36 +1,23 @@
 package ankuragupta.swaglabs.pageobjects;
 
-import java.util.List;
-
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 
-import ankuragupta.swaglabs.AbstractComponents.AbstractComponent;
+import ankuragupta.swaglabs.abstractcomponents.AbstractComponent;
 
-public class ConfirmationPage extends AbstractComponent{
+public class ConfirmationPage extends AbstractComponent {
 		
-	@FindBy(id="finish")
-	WebElement finish;
-
-	@FindBy(css=".cart_item .inventory_item_name")
-	List<WebElement> checkProd;
+	@FindBy(css="h2.complete-header")
+	WebElement confirmMsg;
 
 	public ConfirmationPage(WebDriver driver) {
 		super(driver);
 	}
 	
-	public Boolean verifyOrderDisplay(String product) {
-		Boolean match = checkProd.stream().anyMatch(products -> products.getText().equalsIgnoreCase(product));
-		return match;
-
-	}
-	
-	public OrderPage submitOrder()
+	public String getConfirmationMessage()
 	{
-		finish.click();
-		return new OrderPage(driver);
+		return confirmMsg.getText();
 	}
 
 }

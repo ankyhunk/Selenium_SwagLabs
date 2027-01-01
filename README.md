@@ -1,6 +1,6 @@
 # Selenium SwagLabs
 
-A Java test automation framework for the [Sauce Demo (Swag Labs)](https://www.saucedemo.com) practice shop, built with **Selenium WebDriver** and **TestNG**, using the **Page Object Model**.
+A Java test automation framework for the Swag Labs shop, built with **Selenium WebDriver** and **TestNG**, using the **Page Object Model**.
 
 ## What it tests
 
@@ -67,7 +67,7 @@ Selenium_SwagLabs/
 
 ## Prerequisites
 
-- JDK 23 or newer. On older versions the build stops with a `lombok` error, because Extent Reports brings in an old version of Lombok.
+- JDK 23 or newer
 - Maven 3.9 or newer
 - Google Chrome
 
